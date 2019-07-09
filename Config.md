@@ -19,7 +19,9 @@ Adding a new 'Piece Set' can be rather simple if you don't need to do too much w
 }
 ```
 </details>
+
 Replacing _everything_ in the `extrapieces.json` file with the above, will make the mod add a dirt version of _every_ piece type. It will also _only_ make those dirt pieces. To add another piece set, you can do something like this:
+
 <details>
 <summary> Click for JSON </summary>
 
@@ -36,11 +38,13 @@ Replacing _everything_ in the `extrapieces.json` file with the above, will make 
 }
 ```
 </details>
+
 And now, you have diamond pieces too!
 
 # More complex settings
 ## Stonecuttable
 By default, the dirt pieces won't be craftable in a vanilla Stonecutter because Dirt's material isn't `STONE` or `METAL`. Blocks' materials can be found [here](https://minecraft.gamepedia.com/Materials). As Diamond Block's material is `METAL`, it *will* be craftable in a Stonecutter. What if we wanted to change that around, so Dirt can be stonecut and diamond cannot?
+
 <details>
 <summary> Click for JSON </summary>
 
@@ -59,10 +63,12 @@ By default, the dirt pieces won't be craftable in a vanilla Stonecutter because 
 }
 ```
 </details>
+
 There! Now Dirt pieces can be made in a stonecutter, and Diamond ones can't.
 
 ## Include and Exclude
 Now, say you decide you don't like Dirt fences. Everything else is fine, just not the fences. Alright, let's get rid of them!
+
 <details>
 <summary> Click for JSON </summary>
 
@@ -84,7 +90,9 @@ Now, say you decide you don't like Dirt fences. Everything else is fine, just no
 }
 ```
 </details>
+
 No more dirt fences! IDs for Pieces can be found on the [[Pieces]] page. When you specify `exclude`, any piece types listed in it will _not_ be made. Hold on, dirt fence gates are still a thing. Let's get rid of them too.
+
 <details>
 <summary> Click for JSON </summary>
 
@@ -107,7 +115,9 @@ No more dirt fences! IDs for Pieces can be found on the [[Pieces]] page. When yo
 }
 ```
 </details>
+
 Beautiful. And you know what? For diamond, I *only* want it to have a slab. None of the other things, just a slab. Oh, and I suppose a siding too. What good is a slab without a vertical equivalent, eh? That's almost like vanilla. But that'd be a long `exclude`, wouldn't it? Well then...
+
 <details>
 <summary> Click for Diamond Block JSON </summary>
 
@@ -122,10 +132,12 @@ Beautiful. And you know what? For diamond, I *only* want it to have a slab. None
 }
 ```
 </details>
+
 Fantastic! We're looking good. If `include` is specified, everything *except* the pieces listed will be excluded. It's the opposite of `exclude`.
 
 ## Vanilla Pieces
 Lets add another piece set! Let's do... sandstone!
+
 <details>
 <summary> Click for JSON </summary>
 
@@ -155,7 +167,9 @@ Lets add another piece set! Let's do... sandstone!
 }
 ```
 </details>
+
 Wait, hold on a second. Sandstone already has stairs, a slab and a wall in vanilla! We could just `exclude` them so te mod doesn't make new ones, but then recipes like converting from the vanilla slab to a siding wouldn't work! How do we let the mod know that there already _is_ a `Sandstone Slab`, `Sandstone Stairs` and `Sandstone Wall`?
+
 <details>
 <summary> Click for Sandstone JSON </summary>
 
@@ -170,10 +184,12 @@ Wait, hold on a second. Sandstone already has stairs, a slab and a wall in vanil
 }
 ```
 </details>
+
 Alright, this one's a bit more complex than `include` or `exclude`. Here, we tell it that the block `minecraft:sandstone_wall` is this set's `extrapieces:wall` piece. We do the same for the slab and stairs. Now it knows it doesn't need to make them, but it can also use them in recipes and stuff! Cool!
 
 ## Textures
 But if you open your game, it looks a bit off, doesn't it? That's because Sandstone has a different texture for its top and bottom than it has on its sides, but our pieces have the side texture all over! Can we fix that?
+
 <details>
 <summary> Click for Sandstone JSON </summary>
 
@@ -192,10 +208,12 @@ But if you open your game, it looks a bit off, doesn't it? That's because Sandst
 }
 ```
 </details>
+
 Much better. By default, all sides will use a texture with the same name as the block the piece set is based on, within the same namespace. You can change that with `textures`. Here, you can specify a `main`, `top` and `bottom` texture. If no `bottom` is specified, it will be the same as `top`. If no `top` is specified, it will be the same as `main`. If no `main` is specified, it will use the default.
 
 ## Custom Translations
 Let's go back to our Diamond Block pieces.
+
 <details>
 <summary> Click for Diamond Block JSON </summary>
 
@@ -210,7 +228,9 @@ Let's go back to our Diamond Block pieces.
 }
 ```
 </details>
+
 We have a slab and a siding. But if we open the game, you'll see they're called `Block of Diamond Slab` and `Block of Diamond Siding`. Doesn't exactly roll of the tongue, does it? It'd be much better if they were just `Diamond Slab` and `Diamond Siding`.
+
 <details>
 <summary> Click for Diamond Block JSON </summary>
 
@@ -226,7 +246,9 @@ We have a slab and a siding. But if we open the game, you'll see they're called 
 }
 ```
 </details>
+
 The `custom_translation` will make it so pieces will, instead of using the base block's name in theirs, use a custom key from the language file in their name. The key will be `pieceSet.diamond`. Many custom translation keys that would suit vanilla blocks, including diamond blocks, are included in Extra Pieces by default.
+
 <details>
 <summary>Click for a list of pre-made custom translation keys</summary>
 
@@ -283,6 +305,7 @@ Any not on this list will have to be made manually through a resource pack.
 
 ## Uncraftable
 Okay, let's combine what we know to make an Oak Planks set.
+
 <details>
 <summary> Click for Oak Planks JSON </summary>
 
@@ -299,7 +322,9 @@ Okay, let's combine what we know to make an Oak Planks set.
 }
 ```
 </details>
+
 Looks good, right? But we've got another problem: the recipe for `Oak Wall`s will overwrite the vanilla `Oak Trapdoor` recipe! A way to get around this is to mark the wall as being uncraftable.
+
 <details>
 <summary> Click for Oak Planks JSON </summary>
 
@@ -319,6 +344,7 @@ Looks good, right? But we've got another problem: the recipe for `Oak Wall`s wil
 }
 ```
 </details>
+
 Voila! `Oak Trapdoor`s are craftable again. Unfortunately, `Oak Wall`s are not. If you were to specify `stonecuttable` to be `true`, however, you could still make the `Oak Wall` in the Stonecutter. By default, however, the wall is made unobtainable for survival players.
 
 ## Opaque
