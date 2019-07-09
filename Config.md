@@ -321,4 +321,5 @@ Looks good, right? But we've got another problem: the recipe for `Oak Wall`s wil
 </details>
 Voila! `Oak Trapdoor`s are craftable again. Unfortunately, `Oak Wall`s are not. If you were to specify `stonecuttable` to be `true`, however, you could still make the `Oak Wall` in the Stonecutter. By default, however, the wall is made unobtainable for survival players.
 
+## Opaque
 There is one other thing you can specify: `opaque`. It defaults to whether the base block of the set is opaque or not, but can be modified independently. If set to `false`, the pieces will 'work' with transparent textures and such. I say 'work' because it's quite buggy and odd looking, so I recommend not making pieces out of transparent blocks like Glass. Sorry!
