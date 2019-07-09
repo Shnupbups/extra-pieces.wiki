@@ -19,7 +19,7 @@ Adding a new 'Piece Set' can be rather simple if you don't need to do too much w
 }
 ```
 </details>
-Replacing *everything* in the `extrapieces.json` file with the above, will make the mod add a dirt version of *every* piece type. It will also *only* make those dirt pieces. To add another piece set, you can do something like this:
+Replacing _everything_ in the `extrapieces.json` file with the above, will make the mod add a dirt version of _every_ piece type. It will also _only_ make those dirt pieces. To add another piece set, you can do something like this:
 <details>
 <summary> Click for JSON </summary>
 
@@ -60,6 +60,7 @@ By default, the dirt pieces won't be craftable in a vanilla Stonecutter because 
 ```
 </details>
 There! Now Dirt pieces can be made in a stonecutter, and Diamond ones can't.
+
 ## Include and Exclude
 Now, say you decide you don't like Dirt fences. Everything else is fine, just not the fences. Alright, let's get rid of them!
 <details>
@@ -83,7 +84,7 @@ Now, say you decide you don't like Dirt fences. Everything else is fine, just no
 }
 ```
 </details>
-No more dirt fences! When you specify `exclude`, any piece types listed in it will *not* be made. Hold on, dirt fence gates are still a thing. Let's get rid of them too.
+No more dirt fences! IDs for Pieces can be found on the [[Pieces]] page. When you specify `exclude`, any piece types listed in it will _not_ be made. Hold on, dirt fence gates are still a thing. Let's get rid of them too.
 <details>
 <summary> Click for JSON </summary>
 
@@ -154,7 +155,7 @@ Lets add another piece set! Let's do... sandstone!
 }
 ```
 </details>
-Wait, hold on a second. Sandstone already has stairs, a slab and a wall in vanilla! We could just `exclude` them so te mod doesn't make new ones, but then recipes like converting from the vanilla slab to a siding wouldn't work! How do we let the mod know that there already *is* a `Sandstone Slab`, `Sandstone Stairs` and `Sandstone Wall`?
+Wait, hold on a second. Sandstone already has stairs, a slab and a wall in vanilla! We could just `exclude` them so te mod doesn't make new ones, but then recipes like converting from the vanilla slab to a siding wouldn't work! How do we let the mod know that there already _is_ a `Sandstone Slab`, `Sandstone Stairs` and `Sandstone Wall`?
 <details>
 <summary> Click for Sandstone JSON </summary>
 
